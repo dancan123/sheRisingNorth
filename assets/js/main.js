@@ -1457,3 +1457,95 @@ document.querySelectorAll('.btn--order-item').forEach(btn => {
   });
 })();
 
+/* ----------------------------------------------------------
+   22. SMART TOP-NAV QUICK SEARCH
+   ---------------------------------------------------------- */
+(function initNavQuickSearch() {
+  const input = document.getElementById('nav-search-input');
+  const resultsEl = document.getElementById('nav-search-results');
+  const wrapper = document.getElementById('nav-search');
+  if (!input || !resultsEl || !wrapper) return;
+
+  const quickRoutes = [
+    { label: 'Support a Girl (Donate / Sponsor)', hint: 'Fundraising • KCB 522533', href: '#support', keys: 'donate support girl fundraise sponsor kcb paybill 522533 8144533 mpesa' },
+    { label: 'Buy Book & Exhibition Photos', hint: 'KSh 2,500 • Prints', href: '#purchase', keys: 'buy book order purchase prints photos price' },
+    { label: 'Photo Gallery (90 Photographs)', hint: 'Archive', href: '#gallery', keys: 'gallery photos pictures archive isiolo grazing school' },
+    { label: 'The Story & Preface', hint: 'Hildah Kathure', href: '#story', keys: 'story preface hildah kathure mov foundation' },
+    { label: 'Portraits — Women Who Rose', hint: 'Role Models', href: '#women-who-rose', keys: 'portraits women who rose dr zeinab kamila' },
+    { label: 'The Book & Three Chapters', hint: '3 Acts', href: '#chapters', keys: 'book chapters acts read' },
+    { label: 'Voices of the North', hint: 'Quotes', href: '#voices', keys: 'voices quotes speakers zeinab kamila macline zeituna' },
+    { label: 'Exhibitions & Tour', hint: 'Nairobi • Isiolo • Gafarsa', href: '#tour', keys: 'exhibitions tour nairobi isiolo gafarsa merti' },
+    { label: 'Media & Press Kit', hint: '2-Page PDF', href: '#press', keys: 'media press kit pdf news' },
+    { label: 'Contact Hildah Kathure', hint: 'Email & Inquiries', href: '#contact', keys: 'contact email inquiry message' }
+  ];
+
+  function jumpToGallerySearch(term) {
+    const gallerySearch = document.getElementById('gallery-search');
+    const galleryEl = document.getElementById('gallery');
+    if (gallerySearch) {
+      gallerySearch.value = term;
+      gallerySearch.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    galleryEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    resultsEl.classList.remove('open');
+  }
+
+  function renderResults(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      resultsEl.classList.remove('open');
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    const matches = quickRoutes
+      .filter(r => r.label.toLowerCase().includes(q) || r.keys.includes(q))
+      .slice(0, 5);
+
+    const itemsHtml = matches.map(m =>
+      `<a class="nav__search-item" href="${m.href}" role="option"><span>${m.label}</span><small>${m.hint}</small></a>`
+    ).join('');
+
+    const photoSearchHtml = `<button type="button" class="nav__search-item" data-photo-query="${query.replace(/"/g, '&quot;')}" role="option"><span>Search photos: &ldquo;${query.replace(/</g, '&lt;')}&rdquo;</span><small>Gallery →</small></button>`;
+
+    resultsEl.innerHTML = itemsHtml + photoSearchHtml;
+    resultsEl.classList.add('open');
+
+    resultsEl.querySelectorAll('a.nav__search-item').forEach(link => {
+      link.addEventListener('click', () => {
+        resultsEl.classList.remove('open');
+      });
+    });
+
+    const photoBtn = resultsEl.querySelector('[data-photo-query]');
+    photoBtn?.addEventListener('click', () => jumpToGallerySearch(query.trim()));
+  }
+
+  input.addEventListener('input', (e) => renderResults(e.target.value));
+  input.addEventListener('focus', (e) => {
+    if (e.target.value.trim()) renderResults(e.target.value);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const firstLink = resultsEl.querySelector('a.nav__search-item');
+      if (firstLink) {
+        firstLink.click();
+        document.querySelector(firstLink.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (input.value.trim()) {
+        jumpToGallerySearch(input.value.trim());
+      }
+    } else if (e.key === 'Escape') {
+      resultsEl.classList.remove('open');
+      input.blur();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrapper.contains(e.target)) {
+      resultsEl.classList.remove('open');
+    }
+  });
+})();
+

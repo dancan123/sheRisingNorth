@@ -8,9 +8,9 @@
 
 /* --- CSS Custom Properties --- */
 :root {
-  /* Colour Palette — Brightened Warm Editorial Edition */
-  --clr-earth-deep: #2c180c;
-  --clr-earth-dark: #3e2412;
+  /* Colour Palette — Luminous Warm Editorial Edition */
+  --clr-earth-deep: #3a1f0f;
+  --clr-earth-dark: #522d16;
   --clr-earth-mid: #854d27;
   --clr-earth-warm: #d28747;
   --clr-gold: #dfb35c;
@@ -285,7 +285,8 @@ a {
 .nav__inner {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 1.25rem;
 }
 
 .nav__logo {
@@ -314,19 +315,21 @@ a {
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 2.2rem;
+  gap: 1.35rem;
   list-style: none;
+  flex-wrap: nowrap;
 }
 
 .nav__links a {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.88);
   transition: color var(--dur-fast);
   position: relative;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav__links a::after {
@@ -367,6 +370,101 @@ a {
 
 .nav__cta::after {
   display: none !important;
+}
+
+/* Smart Quick-Search Bar in Top Navbar */
+.nav__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(246, 211, 136, 0.35);
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.85rem;
+  min-width: 185px;
+  max-width: 230px;
+  transition: background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.nav__search:focus-within {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--clr-gold-light);
+  box-shadow: 0 0 0 3px rgba(246, 211, 136, 0.2);
+}
+
+.nav__search svg {
+  color: var(--clr-gold-light);
+  flex-shrink: 0;
+}
+
+.nav__search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--clr-white);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  width: 100%;
+}
+
+.nav__search input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.nav__search-results {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid rgba(223, 179, 92, 0.45);
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  padding: 0.4rem;
+  display: none;
+  z-index: 1200;
+}
+
+.nav__search-results.open {
+  display: block;
+}
+
+.nav__search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2c180c;
+  text-decoration: none;
+  transition: background var(--dur-fast);
+}
+
+.nav__search-item:hover {
+  background: #fef3c7;
+  color: #9a3412;
+}
+
+.nav__search-item small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #854d27;
+}
+
+@media (max-width: 1180px) {
+  .nav__search {
+    display: none;
+  }
 }
 
 .nav__hamburger {
@@ -1309,7 +1407,10 @@ a {
    ============================================================ */
 .gallery {
   padding: clamp(3rem, 5vw, 4.5rem) 0 var(--sp-xl);
-  background: var(--clr-earth-deep);
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(246, 211, 136, 0.16), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(210, 135, 71, 0.18), transparent 55%),
+    linear-gradient(160deg, #522d16 0%, #3d2110 55%, #4d2a15 100%);
   overflow: hidden;
   scroll-margin-top: 75px;
 }
@@ -2507,7 +2608,10 @@ a {
    ============================================================ */
 .support {
   padding: var(--sp-xl) 0;
-  background: var(--clr-earth-deep);
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(246, 211, 136, 0.2), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(210, 135, 71, 0.2), transparent 55%),
+    linear-gradient(155deg, #563018 0%, #3f2211 55%, #502b15 100%);
   position: relative;
   overflow: hidden;
 }
@@ -3148,12 +3252,13 @@ a {
    FOOTER — Ultra-Premium Classy Design System
    ============================================================ */
 .footer {
-  background: radial-gradient(circle at 50% 0%, rgba(212, 168, 83, 0.08) 0%, rgba(26, 14, 5, 0.98) 60%, #110802 100%);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(246, 211, 136, 0.16) 0%, rgba(62, 34, 17, 0.98) 55%, #341b0d 100%);
   padding: 5rem 0 2.5rem;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.78);
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(212, 168, 83, 0.18);
+  border-top: 1px solid rgba(246, 211, 136, 0.28);
 }
 
 .footer::before {
@@ -4201,7 +4306,9 @@ a {
    ============================================================ */
 .tour {
   padding: var(--sp-xl) 0;
-  background: var(--clr-earth-deep);
+  background:
+    radial-gradient(ellipse at 80% 15%, rgba(246, 211, 136, 0.18), transparent 55%),
+    linear-gradient(160deg, #522d16 0%, #3d2110 60%, #4d2a15 100%);
   color: var(--clr-white);
   position: relative;
   overflow: hidden;
@@ -5107,7 +5214,9 @@ a {
    ============================================================ */
 .women-rose {
   padding: var(--sp-xl) 0;
-  background: var(--clr-earth-deep);
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(246, 211, 136, 0.16), transparent 55%),
+    linear-gradient(160deg, #522d16 0%, #3d2110 60%, #4d2a15 100%);
   overflow: hidden;
   position: relative;
 }
@@ -5375,9 +5484,9 @@ a {
    ============================================================ */
 .marquee-strip {
   overflow: hidden;
-  background: var(--clr-earth-dark);
-  border-top: 1px solid rgba(212, 168, 83, 0.1);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.1);
+  background: linear-gradient(90deg, #563018 0%, #6d3d1e 50%, #563018 100%);
+  border-top: 1px solid rgba(246, 211, 136, 0.22);
+  border-bottom: 1px solid rgba(246, 211, 136, 0.22);
   padding: 0.85rem 0;
 }
 
