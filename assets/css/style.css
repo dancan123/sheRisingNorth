@@ -8,20 +8,20 @@
 
 /* --- CSS Custom Properties --- */
 :root {
-  /* Colour Palette */
-  --clr-earth-deep: #1a0e05;
-  --clr-earth-dark: #2d1a0a;
-  --clr-earth-mid: #7a4520;
-  --clr-earth-warm: #c97d3e;
-  --clr-gold: #d4a853;
-  --clr-gold-light: #f0c97a;
+  /* Colour Palette — Brightened Warm Editorial Edition */
+  --clr-earth-deep: #2c180c;
+  --clr-earth-dark: #3e2412;
+  --clr-earth-mid: #854d27;
+  --clr-earth-warm: #d28747;
+  --clr-gold: #dfb35c;
+  --clr-gold-light: #f6d388;
   --clr-sage: #5a7a5e;
   --clr-sage-light: #8aab8e;
-  --clr-sand: #e8d5b5;
-  --clr-cream: #faf6ef;
+  --clr-sand: #efe1c6;
+  --clr-cream: #fdfaf4;
   --clr-white: #ffffff;
   --clr-charcoal: #1c1c1c;
-  --clr-muted: #6b6055;
+  --clr-muted: #655a4f;
   --clr-accent-teal: #2d7a78;
 
   /* Typography */
@@ -155,8 +155,8 @@ a {
 
 /* --- Announcement Bar --- */
 .announcement-bar {
-  background: linear-gradient(90deg, #180d04 0%, #291507 50%, #180d04 100%);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.22);
+  background: linear-gradient(90deg, #2a160a 0%, #422512 50%, #2a160a 100%);
+  border-bottom: 1px solid rgba(223, 179, 92, 0.28);
   color: var(--clr-sand);
   font-size: 0.76rem;
   letter-spacing: 0.02em;
@@ -255,10 +255,10 @@ a {
   position: relative;
   width: 100%;
   padding: 1.1rem 0;
-  background: rgba(18, 9, 3, 0.75);
+  background: rgba(44, 24, 12, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   transition: background var(--dur-med) var(--ease-smooth),
     padding var(--dur-med) var(--ease-smooth),
     box-shadow var(--dur-med) var(--ease-smooth),
@@ -275,11 +275,11 @@ a {
 
 .site-header.scrolled .nav {
   padding: 0.75rem 0;
-  background: rgba(18, 9, 3, 0.96);
+  background: rgba(44, 24, 12, 0.92);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.2);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(223, 179, 92, 0.28);
+  box-shadow: 0 10px 30px rgba(20, 10, 4, 0.35);
 }
 
 .nav__inner {
@@ -430,14 +430,14 @@ a {
   }
 }
 
-/* Layered gradient — richer, more cinematic depth */
+/* Layered gradient — luminous golden depth without washing out text */
 .hero__overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(to right, rgba(12, 5, 2, 0.82) 0%, rgba(12, 5, 2, 0.5) 45%, rgba(12, 5, 2, 0.08) 75%, transparent 100%),
-    linear-gradient(to top, rgba(12, 5, 2, 1) 0%, rgba(12, 5, 2, 0.75) 25%, rgba(12, 5, 2, 0.35) 55%, rgba(12, 5, 2, 0.05) 80%, transparent 100%);
+    linear-gradient(to right, rgba(28, 15, 7, 0.62) 0%, rgba(28, 15, 7, 0.34) 45%, rgba(28, 15, 7, 0.04) 75%, transparent 100%),
+    linear-gradient(to top, rgba(32, 17, 8, 0.85) 0%, rgba(32, 17, 8, 0.52) 25%, rgba(32, 17, 8, 0.18) 55%, rgba(32, 17, 8, 0.02) 80%, transparent 100%);
 }
 
 /* Film-grain texture */
@@ -1136,13 +1136,13 @@ a {
    IMPACT NUMBERS STRIP — Slim & High-Impact Edition
    ============================================================ */
 .impact-strip {
-  background: rgba(18, 9, 3, 0.96);
+  background: linear-gradient(135deg, rgba(44, 24, 12, 0.96) 0%, rgba(62, 36, 18, 0.96) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 1.25rem 0;
-  border-top: 1px solid rgba(212, 168, 83, 0.22);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(223, 179, 92, 0.3);
+  border-bottom: 1px solid rgba(223, 179, 92, 0.15);
+  box-shadow: 0 4px 20px rgba(20, 10, 4, 0.25);
 }
 
 .impact-strip__grid {
