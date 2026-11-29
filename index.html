@@ -17,9 +17,12 @@
 
   <title>She Is Rising from the North: Education Works — Hildah Kathure &amp; MOV Foundation</title>
 
-  <!-- Preconnect for fonts -->
+  <!-- Preconnect for fonts & media -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml"
@@ -50,6 +53,7 @@
             <li><a href="#voices">Voices</a></li>
             <li><a href="#tour">Exhibitions</a></li>
             <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#videos">Films</a></li>
             <li><a href="#press">Media &amp; Press</a></li>
             <li><a href="#purchase" style="color:var(--clr-gold-light);font-weight:600;">Buy Book &amp; Photos</a></li>
             <li><a href="#support" class="nav__cta">Support a Girl</a></li>
@@ -84,6 +88,7 @@
     <a href="#voices">Voices</a>
     <a href="#tour">Exhibitions &amp; Turnout</a>
     <a href="#gallery">Photo Archive</a>
+    <a href="#videos">Transformation Films (YouTube)</a>
     <a href="#press">Media &amp; Press</a>
     <a href="#purchase">Buy Book &amp; Exhibition Photos</a>
     <a href="#support">Support a Girl (High School Sponsorship)</a>
@@ -567,7 +572,7 @@
           </div>
           <div class="voice-card__author">
             <img src="assets/images/Dr. Zeinab Gura - CEO Kenya University TRR Hospital Nairobi.jpg"
-              alt="Dr. Zeinab Gura" class="voice-card__avatar">
+              alt="Dr. Zeinab Gura" class="voice-card__avatar" loading="lazy" decoding="async">
             <div>
               <div class="voice-card__name">Dr. Zeinab Gura</div>
               <div class="voice-card__title">Doctor &bull; CEO, Kenyatta University Teaching, Referral &amp; Research
@@ -1183,6 +1188,113 @@
     </div>
   </section>
 
+  <!-- ====================================================
+       TRANSFORMATION FILMS — YOUTUBE VIDEO SHOWCASE
+       ==================================================== -->
+  <section class="videos" id="videos" aria-label="Transformation Journey YouTube Videos">
+    <div class="container">
+      <div class="videos__header reveal">
+        <p class="section-label" style="justify-content:center; color:var(--clr-earth-warm);">
+          Documentary Films &bull; YouTube
+        </p>
+        <h2>Watch the <em class="text-earth">Transformation</em></h2>
+        <p class="videos__subtitle">
+          Short documentary films following girls from Northern Kenya across every stage of their journey &mdash;
+          from the grazing fields of Isiolo to classrooms, graduation halls, and community leadership.
+        </p>
+
+        <!-- Video Stage Filter Buttons -->
+        <div class="videos__filters" role="tablist" aria-label="Filter transformation films">
+          <button class="video-filter-btn active" data-video-cat="all" role="tab" aria-selected="true" type="button">
+            All Films
+          </button>
+          <button class="video-filter-btn" data-video-cat="grazing" role="tab" aria-selected="false" type="button">
+            Grazing Fields &amp; Beginnings
+          </button>
+          <button class="video-filter-btn" data-video-cat="school" role="tab" aria-selected="false" type="button">
+            Classrooms &amp; Mentorship
+          </button>
+          <button class="video-filter-btn" data-video-cat="leadership" role="tab" aria-selected="false" type="button">
+            University &amp; Leadership
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Video Grid (Lazy YouTube Facade for fast loading) -->
+      <div class="videos__grid" id="videos-grid">
+
+        <!-- Video 1 -->
+        <article class="video-card reveal reveal-delay-1" data-video-cat="grazing" data-youtube-id="">
+          <div class="video-card__player" role="button" tabindex="0" aria-label="Play film: From the Grazing Fields to School">
+            <img src="assets/images/MDV-2.jpg" alt="From the Grazing Fields to School — Documentary Film"
+              loading="lazy" decoding="async">
+            <div class="video-card__scrim" aria-hidden="true"></div>
+            <span class="video-card__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span class="video-card__badge">Chapter I &bull; Isiolo</span>
+          </div>
+          <div class="video-card__body">
+            <h3>From the Grazing Fields to the Classroom</h3>
+            <p>Dawn chores, resilience, and the moment a sponsorship opens the school gate for the first time.</p>
+          </div>
+        </article>
+
+        <!-- Video 2 -->
+        <article class="video-card reveal reveal-delay-2" data-video-cat="school" data-youtube-id="">
+          <div class="video-card__player" role="button" tabindex="0" aria-label="Play film: Inside Kisima & High School Mentorship">
+            <img src="assets/images/A girl at Kisima - writing the future.jpg"
+              alt="Inside Kisima and High School Mentorship — Documentary Film" loading="lazy" decoding="async">
+            <div class="video-card__scrim" aria-hidden="true"></div>
+            <span class="video-card__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span class="video-card__badge">Chapter II &bull; Mentorship</span>
+          </div>
+          <div class="video-card__body">
+            <h3>Writing the Future: Classrooms &amp; Mentorship</h3>
+            <p>Inside MOV Foundation mentorship circles helping 479+ girls stay in school and thrive.</p>
+          </div>
+        </article>
+
+        <!-- Video 3 -->
+        <article class="video-card reveal reveal-delay-3" data-video-cat="leadership" data-youtube-id="">
+          <div class="video-card__player" role="button" tabindex="0" aria-label="Play film: Women Who Rose — Doctors & Leaders">
+            <img src="assets/images/Dr. Zeinab Gura - CEO Kenya University TRR Hospital Nairobi.jpg"
+              alt="Women Who Rose — Doctors and Community Leaders" loading="lazy" decoding="async">
+            <div class="video-card__scrim" aria-hidden="true"></div>
+            <span class="video-card__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span class="video-card__badge">Chapter III &bull; Leadership</span>
+          </div>
+          <div class="video-card__body">
+            <h3>Women Who Rose: From Isiolo to National Leadership</h3>
+            <p>Reflections from doctors, teachers, and university graduates transforming Northern Kenya.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Action Buttons below Videos -->
+      <div class="videos__actions reveal">
+        <a href="https://www.youtube.com/results?search_query=She+Is+Rising+From+The+North+Hildah+Kathure"
+          target="_blank" rel="noopener" class="btn btn--primary">
+          <span>Watch on YouTube</span>
+        </a>
+        <a href="#support" class="btn btn--dark">
+          <span>Support a Girl&rsquo;s Journey</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo lightbox" aria-modal="true" style="display:none;">
     <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
@@ -1255,7 +1367,8 @@
       <!-- Image Preview -->
       <div class="bank-modal__img-wrap">
         <img src="assets/images/kcb-bank-slip.jpg"
-          alt="Official KCB Bank and Till Details Slip — She Rises From The North Mentorship" class="bank-modal__img">
+          alt="Official KCB Bank and Till Details Slip — She Rises From The North Mentorship" class="bank-modal__img"
+          loading="lazy" decoding="async">
       </div>
 
       <!-- Quick Actions / Copy Bar -->
@@ -1546,7 +1659,7 @@
               title="Click to view full banking slip in high resolution">
               <img src="assets/images/kcb-bank-slip.jpg"
                 alt="Official KCB Bank and Till Details Slip — She Rises From The North Mentorship"
-                class="bank-slip-img">
+                class="bank-slip-img" loading="lazy" decoding="async">
               <div class="bank-slip-overlay">
                 <span>🏛️ KCB Bank &bull; Paybill 522533 &bull; Till 8144533</span>
                 <span class="bank-slip-btn">🔍 View Full Slip</span>
@@ -1844,6 +1957,7 @@
 
   <!-- Scripts -->
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/video-player.js" defer></script>
 </body>
 
 </html>
