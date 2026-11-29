@@ -315,18 +315,18 @@ a {
 .nav__links {
   display: flex;
   align-items: center;
-  justify-content: safe center;
+  justify-content: flex-start;
   gap: 0.14rem;
   list-style: none;
   flex-wrap: nowrap;
-  width: calc(100% + 12px);
-  max-width: calc(100% + 12px);
-  margin-left: -6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   min-width: 0;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(246, 211, 136, 0.25);
   border-radius: var(--radius-pill);
-  padding: 0.24rem 0.35rem;
+  padding: 0.26rem 0.3rem;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -409,6 +409,7 @@ a {
   gap: 0.5rem;
   width: min(100%, 420px);
   max-width: 100%;
+  margin: 0 auto;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(246, 211, 136, 0.42);
   border-radius: var(--radius-pill);
