@@ -3509,115 +3509,28 @@ a {
   }
 }
 
-/* --- Craftsmanship Showcase Card (Crisp White & Eye-Catching Edition) --- */
-.footer__craftsmanship {
-  background: #ffffff;
-  border: 1.5px solid rgba(223, 179, 92, 0.55);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.8);
-  transition: all var(--dur-med) var(--ease-smooth);
+/* --- Compact one-line credit (replaces old craftsmanship card) --- */
+.footer__credit-line {
+  margin: 0.6rem auto 0;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.52);
+  text-align: center;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.footer__craftsmanship:hover {
-  border-color: var(--clr-gold);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.3), 0 0 24px rgba(223, 179, 92, 0.28);
-  transform: translateY(-1px);
-}
-
-.craftsmanship__group {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.craftsmanship__badge-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  border: 1px solid rgba(217, 119, 6, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #b45309;
-  flex-shrink: 0;
-  transition: all var(--dur-fast);
-}
-
-.craftsmanship__label {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: #475569;
-  font-weight: 600;
-}
-
-.craftsmanship__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #1e293b;
+.footer__credit-link {
+  color: rgba(246, 211, 136, 0.85);
   text-decoration: none;
-  font-size: 0.84rem;
-  padding: 0.35rem 0.65rem;
-  border-radius: var(--radius-sm);
-  transition: all var(--dur-fast);
-}
-
-.craftsmanship__link:hover {
-  background: #fffbeb;
-  color: #0f172a;
-  transform: translateY(-1px);
-}
-
-.craftsmanship__link:hover .craftsmanship__name {
-  color: #d97706;
-  text-shadow: none;
-}
-
-.craftsmanship__link:hover .craftsmanship__arrow {
-  transform: translate(2px, -2px);
-  color: #d97706;
-}
-
-.craftsmanship__name {
-  font-weight: 800;
-  color: #c2410c;
-  letter-spacing: 0.01em;
+  font-weight: 600;
   transition: color var(--dur-fast);
 }
 
-.craftsmanship__sep {
-  color: #d97706;
-  font-weight: 600;
-  font-size: 0.82rem;
-}
-
-.craftsmanship__tag {
-  color: #0f766e;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.craftsmanship__arrow {
-  color: #d97706;
-  font-size: 0.88rem;
-  font-weight: 700;
-  transition: transform var(--dur-fast), color var(--dur-fast);
-  display: inline-block;
-}
-
-.craftsmanship__dot {
-  color: #d97706;
-  font-size: 1rem;
-  font-weight: 700;
+.footer__credit-link:hover {
+  color: var(--clr-gold-light);
+  text-decoration: underline;
 }
 
 /* ============================================================
@@ -4118,20 +4031,9 @@ a {
     text-align: center;
   }
 
-  .footer__craftsmanship {
-    flex-direction: column;
-    gap: 0.9rem;
-    padding: 1.1rem 1rem;
-    text-align: center;
-  }
-
-  .craftsmanship__dot {
-    display: none;
-  }
-
-  .craftsmanship__group {
-    justify-content: center;
-    text-align: center;
+  .footer__credit-line {
+    white-space: normal;
+    font-size: 0.72rem;
   }
 }
 
@@ -4181,16 +4083,6 @@ a {
     flex-direction: column;
     gap: 0.4rem;
     align-items: center;
-  }
-
-  .craftsmanship__link {
-    flex-direction: column;
-    gap: 0.2rem;
-    text-align: center;
-  }
-
-  .craftsmanship__sep {
-    display: none;
   }
 }
 
