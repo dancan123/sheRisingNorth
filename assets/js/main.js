@@ -1549,3 +1549,48 @@ document.querySelectorAll('.btn--order-item').forEach(btn => {
   });
 })();
 
+
+/* ============================================================
+   NAV RADIO BAR — Active pill sync on click & scroll
+   ============================================================ */
+(function initNavRadioBar() {
+  const radioBar = document.querySelector('.nav__radio-bar');
+  if (!radioBar) return;
+
+  const links = Array.from(radioBar.querySelectorAll('a[href^="#"]'));
+  if (!links.length) return;
+
+  function setActiveLink(targetLink) {
+    links.forEach(l => {
+      const active = l === targetLink;
+      l.classList.toggle('is-active', active);
+      if (active) {
+        l.setAttribute('aria-current', 'true');
+        l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      } else {
+        l.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', () => setActiveLink(link));
+  });
+
+  const sectionPairs = links
+    .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter(pair => pair.section);
+
+  if (sectionPairs.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const match = sectionPairs.find(p => p.section === entry.target);
+          if (match) setActiveLink(match.link);
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    sectionPairs.forEach(p => spy.observe(p.section));
+  }
+})();
