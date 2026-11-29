@@ -253,7 +253,7 @@ a {
 .nav {
   position: relative;
   width: 100%;
-  padding: 1.1rem 0;
+  padding: 0.65rem 0;
   background: rgba(44, 24, 12, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -273,7 +273,7 @@ a {
 }
 
 .site-header.scrolled .nav {
-  padding: 0.75rem 0;
+  padding: 0.5rem 0;
   background: rgba(44, 24, 12, 0.92);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -283,9 +283,10 @@ a {
 
 .nav__inner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .nav__logo {
@@ -314,15 +315,17 @@ a {
 .nav__links {
   display: flex;
   align-items: center;
+  justify-content: safe center;
   gap: 0.22rem;
   list-style: none;
   flex-wrap: nowrap;
-  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(246, 211, 136, 0.25);
   border-radius: var(--radius-pill);
-  padding: 0.26rem 0.35rem;
+  padding: 0.26rem 0.4rem;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -397,24 +400,23 @@ a {
   display: none !important;
 }
 
-/* Smart Quick-Search Bar in Top Navbar (always visible) */
+/* Smart Quick-Search Bar (centered cleanly below the radio bar, never overflows) */
 .nav__search {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  flex: 0 0 auto;
+  gap: 0.5rem;
+  width: min(100%, 420px);
+  max-width: 100%;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(246, 211, 136, 0.42);
   border-radius: var(--radius-pill);
-  padding: 0.38rem 0.85rem;
-  min-width: 175px;
-  max-width: 220px;
+  padding: 0.36rem 0.95rem;
   transition: background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
 
 .nav__search:focus-within {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   border-color: var(--clr-gold-light);
   box-shadow: 0 0 0 3px rgba(246, 211, 136, 0.2);
 }
@@ -430,19 +432,21 @@ a {
   outline: none;
   color: var(--clr-white);
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   width: 100%;
+  min-width: 0;
 }
 
 .nav__search input::placeholder {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .nav__search-results {
   position: absolute;
-  top: calc(100% + 0.55rem);
+  top: calc(100% + 0.5rem);
+  left: 0;
   right: 0;
-  width: 280px;
+  width: 100%;
   background: #ffffff;
   border: 1px solid rgba(223, 179, 92, 0.45);
   border-radius: var(--radius-md);
@@ -488,16 +492,17 @@ a {
 }
 
 @media (max-width: 768px) {
-  .nav__search {
-    flex: 1 1 auto;
-    min-width: 0;
-    max-width: none;
+  .nav__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
-  .nav__search-results {
-    left: 0;
-    right: 0;
+  .nav__search {
+    flex: 1 1 auto;
     width: auto;
+    min-width: 0;
+    max-width: none;
   }
 }
 
