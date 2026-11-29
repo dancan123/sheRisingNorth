@@ -42,19 +42,20 @@
     player.setAttribute('tabindex', '0');
     player.setAttribute('role', 'button');
     const card = player.closest('.video-card');
-    const title = card?.querySelector('.video-card__title')?.textContent || 'Play video';
+    const title = card?.querySelector('.video-card__body h3')?.textContent || 'Play video';
     player.setAttribute('aria-label', `Play: ${title}`);
 
     function activatePlayer() {
       const ytId = card?.dataset.youtubeId?.trim();
 
       if (!ytId) {
-        // Fallback: open YouTube search for the project
-        window.open(
-          'https://www.youtube.com/results?search_query=She+Is+Rising+From+The+North+Hildah+Kathure+MOV+Foundation',
-          '_blank',
-          'noopener,noreferrer'
-        );
+        // Keep visitor on the site: show inline notice instead of redirecting to YouTube
+        if (!player.querySelector('.video-card__notice')) {
+          const notice = document.createElement('div');
+          notice.className = 'video-card__notice';
+          notice.innerHTML = '<strong>Coming Soon</strong><span>This film will play right here on the site once the video link is published.</span>';
+          player.appendChild(notice);
+        }
         return;
       }
 
